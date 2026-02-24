@@ -1,0 +1,28 @@
+name: check that the project will build successfully
+
+on:
+  push:
+
+jobs:
+  check_linting:
+    name: "Check build status"
+    runs-on: [self-hosted]
+    container:
+      image: node:20-bullseye
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: "Check expo build status"
+        run: npx expo install --check
+
+      - name: Run expo check
+        run: npx -y expo-doctor

@@ -1,0 +1,74 @@
+name: build for android locally
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha_id:
+        description: "sha id of the commit"
+        required: true
+        type: string
+
+env:
+  EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+  ANDROID_HOME: /var/dev/android
+  ANDROID_CLI_TOOLS_DIR: cmdline-tools
+  AWS_ACCESS_KEY_ID: ${{ secrets.DO_KEY }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.DO_SPACES_SECRET }}
+  AWS_DEFAULT_REGION: blr1
+
+jobs:
+  build:
+    name: "Build the project locally"
+    runs-on: [self-hosted]
+    container:
+      image: standvpmnt/gradle-jammy-node20-jdk11:sdk51
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: "Change to project directory"
+        run: mkdir -p /root/app && cd /root/app
+
+      - name: "Checkout repository"
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha_id}}
+
+      - name: "Mark repository directory as git safe"
+        run: git config --global --add safe.directory /root/app
+
+      - name: "Install dependencies"
+        run: npm install --omit=optional
+
+      - name: "Fix any invalid package versions"
+        run: npx expo install --fix
+
+      - name: "run expo check"
+        run: npx -y expo-doctor
+
+      - name: "create folder for storing build artifacts"
+        run: mkdir -p /root/app/build
+
+      - name: "name the build artifact"
+        run: |
+          echo "BUILD_ARTIFACT_NAME=${{github.ref_name}}_$(date +%Y%m%d%H%M).apk" >> $GITHUB_ENV && \
+          echo "EXP_DATETIME=$(date +%Y%m%d%H%M%s -d "+7days")" >> $GITHUB_ENV
+
+      - name: "build preview for android"
+        run: |
+          eas build --platform android --profile preview --local \
+            --output /root/app/build/${BUILD_ARTIFACT_NAME}
+
+      - name: "upload build artifact to digital ocean spaces"
+        run: |
+          aws s3api put-object --bucket react-native-build-artifacts \
+          --key ${BUILD_ARTIFACT_NAME} \
+          --body /root/app/build/${BUILD_ARTIFACT_NAME} --acl public-read \
+          --endpoint-url https://stage-leads-data.blr1.digitaloceanspaces.com
+
+      - name: "print the build artifact url"
+        run: |
+          echo "Build was successfully completed and pushed to Digital Ocean Spaces" && \
+          echo "https://stage-leads-data.blr1.digitaloceanspaces.com/react-native-build-artifacts/${BUILD_ARTIFACT_NAME}"

@@ -1,0 +1,10 @@
+export { DoctorNotes } from "./DoctorNotes";
+export { PatientDetail } from "./PatientDetail";
+export { Complaints } from "./Complaints";
+export { Documents } from "./Documents";
+export { Vital } from "./Vital";
+export { Diagnosis } from "./Diagnosis";
+export { Medicine } from "./Medicine";
+export { Note } from "./Note";
+export { Tests } from "./Tests";
+export { PrescriptionReview } from "./PrescriptionReview";

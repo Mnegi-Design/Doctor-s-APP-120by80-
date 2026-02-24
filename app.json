@@ -1,0 +1,99 @@
+{
+  "expo": {
+    "name": "120 by 80",
+    "slug": "120by80",
+    "version": "0.5.14",
+    "orientation": "portrait",
+    "icon": "./src/assets/logos/120by80-icon-light.png",
+    "newArchEnabled": true,
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./src/assets/logos/120by80-splash-icon-light.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#dfffa5"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.chikitsamitra.doctorapp",
+      "buildNumber": "2.6.002",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/logos/120by80-adaptive-icon.png",
+        "backgroundColor": "#dfffa5"
+      },
+      "versionCode": 23,
+      "package": "com.chikitsamitra.doctorapp",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./src/assets/logos/120by80-icon-light.png"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#dfffa5",
+          "image": "./src/assets/logos/120by80-splash-icon-light.png",
+          "dark": {
+            "backgroundColor": "#00413c",
+            "image": "./src/assets/logos/120by80-splash-icon-dark.png"
+          },
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera",
+          "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 24
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableBackgroundRemoteNotification": true,
+          "sounds": [
+            "./src/assets/sounds/patient_waiting.wav",
+            "./src/assets/sounds/incoming_call.mp3"
+          ]
+        }
+      ],
+      "expo-localization",
+      "expo-image-picker",
+      "expo-font",
+      "expo-asset",
+      "expo-web-browser"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "97a00bad-6f50-4c6f-a501-b23147c14a0a"
+      }
+    },
+    "owner": "salubrioustechnologies",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/97a00bad-6f50-4c6f-a501-b23147c14a0a"
+    }
+  }
+}
